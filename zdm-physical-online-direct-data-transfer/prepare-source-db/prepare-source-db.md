@@ -8,7 +8,7 @@ Estimated Time: 30 minutes
 
 In this lab
 
-* You will check the source database to ensure it meets ZDM Physical Online Database Migration prerequisites.
+* You will check the source database to ensure it meets ZDM physical online database migration prerequisites.
 
 * You will perform the necessary steps to modify the source database when required so that it meets the migration prerequisites.
 
@@ -62,7 +62,7 @@ In this lab
 
    ![Image showing sqlplus connection to target cdb](./images/lab5-t1-s2.png)
 
-3. Check the COMPATIBLE parameter on source database.
+3. Check the **compatible** init parameter on source database.
 
    Execute below statement on the source database connection already established using step 1.
 
@@ -76,7 +76,7 @@ In this lab
 
    ![Image showing output of compatible parameter check on source](./images/lab5-t1-s3.png)
 
-4. Check the COMPATIBLE parameter on target database.
+4. Check the **compatible** init parameter on target database.
    
    Execute below statement on the target database connection already established using step 2.
 
@@ -90,25 +90,25 @@ In this lab
 
    ![Image showing output of compatible parameter check on target](./images/lab5-t1-s4.png)
 
-5. Ensure COMPATIBLE parameter on source and target database is set to same value.
+5. Ensure **compatible** init parameter on source and target database is set to same value.
 
-   Compare the source and target database COMPATIBLE parameter values collected in steps 3 and 4.
+   Compare the source and target database **compatible** parameter values collected in steps 3 and 4.
 
-   For this lab , you will see that COMPATIBLE parameter is set to same value on source and target and you can proceed to next step.
+   For this lab , you will see that values for the parameter is set to same value on source and target and you can proceed to next step.
 
    Follow below actions if you are using the lab with your specific source and target.
 
-   Please proceed to the next step if the COMPATIBLE parameter on the source and target has the same value.
+   Please proceed to the next step if the **compatible** parameter on the source and target has the same value.
 
-   If the values are different, then you need to modify the COMPATIBLE parameter on source or target so that both values match.
+   If the values are different, then you need to modify the parameter either on source or target so that both values match.
 
-   Refer below to understand more about COMPATIBLE parameter.
+   Refer below to understand more about **compatible** parameter.
 
    https://docs.oracle.com/en/database/oracle/oracle-database/21/upgrd/what-is-oracle-database-compatibility.html#GUID-26CB83FD-F2B3-4BD1-AF39-9C2DC90D698C
 
    Please note that changing compatible parameter can't be reversed unless you restore the entire database backup, so plan accordingly for your production source databases.
    
-6. Ensure source database is using SPFILE.
+6. Ensure source database is using **spfile**.
 
    Please ignore this step if you have provisioned the source database as per the instructions in this lab.
 
@@ -122,21 +122,21 @@ In this lab
      </copy>
      ```
 
-   If the above query output shows a value for the SPFILE parameter, it means the SPFILE is already in use.
+   If the above query output shows a value for the **spfile** parameter, it means the **spfile** is already in use.
 
-   Sample output with SPFILE in use is shown below.
+   Sample output where **spfile** in use is shown below.
 
    ![Image showing output of spfile check](./images/lab5-t1-s6.png)
 
-   If SPFILE is not in use, then use the below link to configure SPFILE for your database.
+   If **spfile** is not in use, then use the below link to configure it for your database.
 
    https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/creating-and-configuring-an-oracle-database.html#GUID-1C90AAE6-1E89-47B9-B218-C2B0ED659B60
 
-7. Enable database ARCHIVELOG mode.
+7. Enable database **archivelog** mode.
 
-   The source database provisioned in this livelab is not running in ARCHIVELOG mode by default. 
+   The source database provisioned in this livelab is not running in **archivelog** mode by default. 
    
-   Please follow below document and enable ARCHIVELOG mode for source database.
+   Please follow below document and enable **archivelog** mode for source database.
 
    https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-archived-redo-log-files.html#GUID-C12EA833-4717-430A-8919-5AEA747087B9
    
@@ -156,7 +156,7 @@ In this lab
      </copy>
      ```
    
-   If the query output shows WALLET\_TYPE as **UNKNOWN** and STATUS as **NOT\_AVAILABLE**, then the TDE wallet is not configured.
+   If the query output shows WALLET\_TYPE as **UNKNOWN** and STATUS as **NOT\_AVAILABLE**, it indicates TDE wallet is not configured.
 
    Sample query output is shown below.
 
@@ -334,11 +334,11 @@ In this lab
 
    Follow below steps to enable incoming connection on 1521 (For simplicity , you will open port for all IPs in the private subnet , however you can restrict as you wish).
 
-   Select the **Navigation Menu** in the upper left, navigate to **Networking** and then select **Virtual Cloud Networks** as shown below.
+   Select the **Navigation Menu** in the upper left, navigate to **Networking** and then select **Virtual cloud networks** as shown below.
 
    ![Image showing navigation to VCN in OCI ](./images/lab5-t1-s9-a-1.png)
 
-   Select **zdm-vcn** under the list of Virtual Cloud Network in your compartment as shown below.
+   Select **zdm-vcn** under the list of virtual cloud networks in your compartment as shown below.
 
    ![Image showing list of VCN in OCI ](./images/lab5-t1-s9-a-2.png)
 
@@ -398,7 +398,7 @@ In this lab
    
    **sudo vi /etc/hosts**
 
-   Insert the Target database SCAN FQDN and IP copied in previous step to /etc/hosts and save the file.
+   Insert the target database SCAN FQDN and IP copied in previous step to /etc/hosts and save the file.
 
    Below is sample contents of **/etc/hosts** file after modification.
 
@@ -487,7 +487,7 @@ In this lab
 
    ![Image showing controlfile autobackup status](./images/lab5-t1-s10-1.png)
 
-   Proceed with below action is RMAN is not configured for AUTOBACKUP.
+   Proceed with below action when AUTOBACKUP is not configured.
     
    Connect to source database using RMAN and execute below query to enable controlfile autobackup.
 
@@ -504,7 +504,7 @@ In this lab
 
    Ignore this step for the source database provisioned in this lab since it is not using Grid Infrastructure.
 
-   If the source database is deployed using Oracle Grid Infrastructure and the database is not registered using SRVCTL, then you must register the database before the migration.
+   If the source database is deployed using Oracle Grid Infrastructure and the database is not registered using **srvctl**, then you must register the database before the migration.
    
 12. Maintain RMAN backup strategy.
 
@@ -530,7 +530,7 @@ In this lab
 You may now **proceed to the next lab**.
 
 ## Acknowledgements
-* **Author** - Amalraj Puthenchira, Cloud Data Management Modernise Specialist, EMEA Technology Cloud Engineering
+* **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
 * **Last Updated By/Date** - Amalraj Puthenchira, November 2026
 
 

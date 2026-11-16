@@ -18,7 +18,7 @@ In this lab
 
 * All previous labs have been successfully completed.
 
-## Task 1 : Prepare Response File
+## Task 1 : Prepare response file
 
 1. Login to ZDM service host.
 
@@ -131,8 +131,7 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
       This lab is using **zdmauth** which requires below arguments.
 
-      * -srcarg1 user: 
-      User with sudo privileges used for login to source database.
+      * -srcarg1 user: User with sudo privileges used for login to source database.
 
       * -srcarg2 identity\_file: location of private ssh key(in zdm host) of user specified in srcarg1
 
@@ -140,7 +139,7 @@ Database migration evaluation allows you to check whether the pre-requisites for
                  
    -targetnode - Host name of the target database server.
 
-   -rsp        - Location of the Zero Downtime Migration response file.
+   -rsp        - Location of the ZDM response file.
 
    -tgtauth    - Specify the plug-in-name to access target database server.
 
@@ -152,7 +151,9 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
       * -tgtarg3 sudo_location: location of sudo 
       
-    -ignoremissingpatches - We are using this parameter so that ZDM will not complain about not having same JDK bundle patch as source database in target home . Target already has the required JDK bundle patch. Please note that you don't have to use this parameter when source and target database version are same and also you had created target DB with required one-offs which are applied to source database.
+    -ignoremissingpatches - This parameter is used to specify the patches that are not available in target home compared to source database. You may not need this parameter in case your source and target database are in same version and you have included all one-off patches in source during the database software used for target db creation.
+    
+    We are using this parameter in this lab since target database is on a different RU compared to source and the JDK bundle patch number of target is different compared to source. Please note that it is fine to use this parameter since target home has latest JDK bundle patch for the corresponding database RU.
 
     -eval       - Evaluates the migration job without actually running the migration job against the source and target.
 
@@ -186,7 +187,7 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
    ![Image showing final status of migration evaluation](./images/lab7-t2-s5-b.png)
 
-## Task 3 : Start Database Migration
+## Task 3 : Start database migration
 
 1. Create **HR01.EMP** table in source database.
 
@@ -280,17 +281,17 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
    Execute below command to start the database migration and pause it after ZDM_CONFIGURE_DG_SRC phase.
 
-   Typical workflow for ZDM physical online migration is to initiate the miration and pause it after ZDM_CONFIGURE_DG_SRC phase. This allows you to build a Data Guard between source and target database while keeping the source database available for business.
+   Typical workflow for ZDM physical online migration is to initiate the miration and pause it after ZDM\_\CONFIGURE\_\DG\_\SRC phase. This allows you to build a Data Guard between source and target database while keeping the source database available for business.
 
      ```text
      <copy>
-    $ZDM_HOME/bin/zdmcli migrate database \
-    -sourcesid ORCL \
-    -sourcenode zdm-source-db \
-    -srcauth zdmauth -srcarg1 user:opc -srcarg2 identity_file:/home/zdmuser/mykey.key -srcarg3 sudo_location:/bin/sudo \
-    -targetnode zdm-target-db \
-    -rsp /home/zdmuser/physical_online.rsp \
-    -tgtauth zdmauth -tgtarg1 user:opc -tgtarg2 identity_file:/home/zdmuser/mykey.key -tgtarg3 sudo_location:/usr/bin/sudo \
+     $ZDM_HOME/bin/zdmcli migrate database \
+     -sourcesid ORCL \
+     -sourcenode zdm-source-db \
+     -srcauth zdmauth -srcarg1 user:opc -srcarg2 identity_file:/home/zdmuser/mykey.key -srcarg3 sudo_location:/bin/sudo \
+     -targetnode zdm-target-db \
+     -rsp /home/zdmuser/physical_online.rsp \
+     -tgtauth zdmauth -tgtarg1 user:opc -tgtarg2 identity_file:/home/zdmuser/mykey.key -tgtarg3 sudo_location:/usr/bin/sudo \
     -ignoremissingpatches <JDK bundle patch number of source> \
     -pauseafter ZDM_CONFIGURE_DG_SRC
      </copy>
@@ -313,7 +314,7 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
    You will see the **JOB\_TYPE** is **MIGRATE** which is different from **JOB\_TYPE** (EVAL) for the database migration evaluation.
       
-   Continue to monitor the status until all phases until **ZDM_DG_CONFIGURE_SRC** have been completed with **COMPLETED** status as shown below.
+   Continue to monitor the status until all phases until **ZDM\_DG\_CONFIGURE\_SRC** have been completed with **COMPLETED** status as shown below.
 
    ![Image showing final status of migration](./images/lab7-t3-s2-d-2.png)
 
@@ -327,15 +328,15 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
    Resume the job using below command.
 
-   ```text
-     <copy>
-    $ZDM_HOME/bin/zdmcli resume job -jobid 10
-    </copy>
+    ```text
+       <copy>
+       $ZDM_HOME/bin/zdmcli resume job -jobid 10
+       </copy>
      ```
 
    Continue to monitor the job using below command until all the phases have been completed.
 
-    **$ZDM_HOME/bin/zdmcli query job -jobid 10**
+   **$ZDM_HOME/bin/zdmcli query job -jobid 10**
 
    Below is final status after all phases have been completed.
 
@@ -370,8 +371,9 @@ Database migration evaluation allows you to check whether the pre-requisites for
    c. Verify the database role.
 
       Execute below statements.
-      **show parameter db_unique**
-      **select name,database_role from v$database;**
+      **show parameter db\_unique**
+      
+      **select name,database\_role from v\$database;**
 
       Below is sample output.
      

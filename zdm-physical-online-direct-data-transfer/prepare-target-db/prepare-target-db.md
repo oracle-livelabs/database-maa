@@ -99,13 +99,13 @@ In this lab
 
    Compare the values of timezone collected in step i and ii and ensure target timezone is same or higher than source database.
 
-   Target database timezone is 42 in the above sample output which is higher than the source version of 32 which means no further action is to be taken.
+   Target database timezone is 45 in the above sample output which is higher than the source version of 32 which means no further action is to be taken.
    
    If the target timezone version is lower than the source database, follow the below document to do the timezone upgrade for an Oracle 19c target database.
 
    https://docs.oracle.com/en/database/oracle/oracle-database/19/nlspg/datetime-data-types-and-time-zone-support.html#GUID-B0ACDB2E-4B49-4EB4-B4CC-9260DAE1567A
    
-4. Check whether target database is using spfile.
+4. Check whether target database is using **spfile**.
 
    Please ignore this step if you have provisioned the target database as per the instructions in this lab.
 
@@ -119,13 +119,13 @@ In this lab
      </copy>
      ```
 
-   If the above query output shows a value for the SPFILE parameter, it means the SPFILE is already in use.
+   If the above query output shows a value for the **spfile** parameter, it means the **spfile** is already in use.
 
-   Sample output with SPFILE in use is shown below.
+   Sample output with **spfile** in use is shown below.
 
    ![Image showing output of spfile check](./images/lab6-t1-s4.png)
 
-   If SPFILE is not in use, then use the below link to configure SPFILE for your database.
+   If **spfile** is not in use, then use the below link to configure it for your database.
 
    https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/creating-and-configuring-an-oracle-database.html#GUID-1C90AAE6-1E89-47B9-B218-C2B0ED659B60
 

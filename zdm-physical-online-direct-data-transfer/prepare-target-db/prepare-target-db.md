@@ -207,23 +207,102 @@ In this lab
   
 10. Check encryption algorithm in sqlnet.ora (optional step).
 
-   Ensure that encryption algorithm specificed in sqlnet.ora in target database Oracle Home is same as source database Oracle Home.
+    Ensure that encryption algorithm specificed in sqlnet.ora in target database Oracle Home is same as source database Oracle Home.
 
-   This is not mandatory for ZDM Physical Online Migration , however it is recommended.
+    This is not mandatory for ZDM Physical Online Migration , however it is recommended.
 
-   Below is sample output of the contents of sqlnet.ora from source database server.
+    Below is sample output of the contents of sqlnet.ora from source database server.
 
-   ![Image showing contents of sqlnet.ora from source database server](./images/lab6-t1-s10-1.png)
+    ![Image showing contents of sqlnet.ora from source database server](./images/lab6-t1-s10-1.png)
 
-   Below is sample output of the contents of sqlnet.ora from target database server.
+    Below is sample output of the contents of sqlnet.ora from target database server.
 
-   ![Image showing contents of sqlnet.ora from target database server](./images/lab6-t1-s10-2.png)
+    ![Image showing contents of sqlnet.ora from target database server](./images/lab6-t1-s10-2.png)
    
 11. For Oracle RAC targets
    
-   You can ignore this step if you have provisioned the target database as per the instructions in this lab.
+    You can ignore this step if you have provisioned the target database as per the instructions in this lab.
 
-   If the target is an Oracle RAC database, then verify that SSH connectivity without a passphrase is set up between the Oracle RAC servers for the oracle user.
+    If the target is an Oracle RAC database, then verify that SSH connectivity without a passphrase is set up between the Oracle RAC servers for the oracle user.
+
+12. Ensure password file is on ASM.
+
+    ZDM expects password file to be on ASM.
+
+    a. Check the password file location.
+   
+    Execute below command to check the password file location.
+
+    ```text
+    copy>
+    srvtl config database -d ORCL_T
+    </copy>   
+    ```
+
+    Below is sample output which shows password file is on file system. 
+    
+    Proceed to further steps only if the password file is on file system.
+
+    ![Image showing contents of sqlnet.ora from target database server](./images/lab6-t1-s12-a.png)
+
+    b. Copy the password file to ASM.
+
+    Switch to grid user (sudo su - grid).
+
+    Execute below command.
+
+    ```text
+    copy>
+    asmcmd pwcopy --dbuniquename ORCL_T /u01/app/oracle/product/19.0.0.0/dbhome_1/dbs/orapwORCL +DATA/ORCL_T/PASSWORD/orapwORCL -f
+    </copy>   
+    ```
+
+    Below is sample output.
+
+    ![Image showing contents of sqlnet.ora from target database server](./images/lab6-t1-s12-b.png)
+       
+    You can ignore the message related to registration of password file.
+
+    c. Identify the password file generated.
+
+    As grid user execute below.
+
+    ```text
+    copy>
+    asmcmd ls -l +DATA/ORCL_T/PASSWORD/orapwORCL
+    </copy>   
+    ```
+      
+    Below is sample output.
+
+    ![Image showing contents of sqlnet.ora from target database server](./images/lab6-t1-s12-c.png)
+
+    Make a note of the actual password file (in OMF format).
+
+    d. Update the password file location in cluster.
+
+    Execute below command to update cluster.
+
+    ```text
+    copy>
+    srvctl modify database -db ORCL_T -pwfile +DATA/ORCL_T/PASSWORD/pwdorcl_t.276.1251467625
+    </copy>   
+    ```
+   
+    e. Verify the password file location.
+
+    Execute below command to veriy the location.
+
+    ```text
+    copy>
+    srvctl config database -d ORCL_T
+    </copy>   
+    ```
+     
+    Below is sample outout.
+
+    ![Image showing contents of sqlnet.ora from target database server](./images/lab6-t1-s12-e.png)
+
 
 You may now **proceed to the next lab**.
 

@@ -265,11 +265,9 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
    You are now good to start the database migration.
 
-   You can use the same command used for database migration evaluation except that **-eval** flag is not required.
-
    a. Login to ZDM service host.
 
-   Login to ZDM service host using Public IP and ssh key.
+   Login to ZDM service host using private IP and ssh key.
 
    b. Switch user to zdmuser.
 
@@ -279,9 +277,9 @@ Database migration evaluation allows you to check whether the pre-requisites for
    
    c. Initiate database migration.
 
-   Execute below command to start the database migration and pause it after ZDM_CONFIGURE_DG_SRC phase.
+   Execute below command to start the database migration and pause it after ZDM\_CONFIGURE\_DG\_SRC phase.
 
-   Typical workflow for ZDM physical online migration is to initiate the miration and pause it after ZDM\_\CONFIGURE\_\DG\_\SRC phase. This allows you to build a Data Guard between source and target database while keeping the source database available for business.
+   Typical workflow for ZDM physical online migration is to initiate the miration and pause it after ZDM\_CONFIGURE\_DG\_SRC phase. This allows you to build a Data Guard between source and target database while keeping the source database available for business.
 
      ```text
      <copy>
@@ -302,7 +300,7 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
    ![Image showing the command to start database migration](./images/lab7-t3-s2-c.png)
 
-   Please note down the migration job ID which is 25 in this case.
+   Please note down the migration job ID which is 10 in this case.
    
    d. Monitor the database migration using below command.
 
@@ -373,7 +371,7 @@ Database migration evaluation allows you to check whether the pre-requisites for
       Execute below statements.
       **show parameter db\_unique**
       
-      **select name,database\_role from v\$database;**
+      **select name,database\_role from v$database;**
 
       Below is sample output.
      
@@ -404,7 +402,7 @@ Congrats, you have completed ZDM Physical Online Migration Live Lab.
 
 ## Acknowledgements
 * **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
-* **Last Updated By/Date** - Amalraj Puthenchira, November 2026
+* **Last Updated By/Date** - Amalraj Puthenchira, December 2026
 
 
 

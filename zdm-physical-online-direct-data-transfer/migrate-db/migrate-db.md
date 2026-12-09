@@ -153,7 +153,7 @@ Database migration evaluation allows you to check whether the pre-requisites for
       
     -ignoremissingpatches - This parameter is used to specify the patches that are not available in target home compared to source database. You may not need this parameter in case your source and target database are in same version and you have included all one-off patches in source during the database software used for target db creation.
     
-    We are using this parameter in this lab since target database is on a different RU compared to source and the JDK bundle patch number of target is different compared to source. Please note that it is fine to use this parameter since target home has latest JDK bundle patch for the corresponding database RU.
+    We are using this parameter in this lab since target database is on a different RU compared to source and the JDK bundle patch number of target is different compared to source. Please refer the source database JDK bunlde patch collected in Lab 3. Please note that it is fine to use this parameter since target home has latest JDK bundle patch for the corresponding database RU.
 
     -eval       - Evaluates the migration job without actually running the migration job against the source and target.
 

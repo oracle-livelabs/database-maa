@@ -128,7 +128,7 @@ In this lab
 
    ![Image showing database and national character set in database](./images/lab3-t1-s7.png)
 
-   Make a note of the JDK bundle patch number in rectangle which will be required in Lab 8.
+   Make a note of the JDK bundle patch number in rectangle which will be required in Lab 7.
 
 ## Task 2 : Prepare database software image for target database
 

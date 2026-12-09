@@ -114,6 +114,21 @@ In this lab
 
    Download the Lsinventory output file (location is shown in the output) to local desktop.
 
+7. Collect JDK bundle patch information.
+
+   Execute below steps after logged into the source database system.
+
+   Switch user to **oracle** using below command.
+
+   **sudo su - oracle**
+
+   Execute **opatch lspatches** command.
+
+   Below is sample output of the above command.
+
+   ![Image showing database and national character set in database](./images/lab3-t1-s7.png)
+
+   Make a note of the JDK bundle patch number in rectangle which will be required in Lab 8.
 
 ## Task 2 : Prepare database software image for target database
 

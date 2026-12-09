@@ -292,7 +292,7 @@ In this lab
 
    You have deployed source database , target database and ZDM service host into the same private subnet for the purpose of this lab.
 
-   You need to ensure that incoming connection on port 22 is not blocked on Subnet level.
+   You need to ensure that incoming connection on port 22 is not blocked on subnet level.
 
    No action needs to be taken for this lab since port 22 is already open by default for the private subnet configured in this lab.
 
@@ -351,7 +351,7 @@ You may now **proceed to the next lab**.
 
 ## Acknowledgements
 * **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
-* **Last Updated By/Date** - Amalraj Puthenchira, November 2026
+* **Last Updated By/Date** - Amalraj Puthenchira, December 2026
 
 
 

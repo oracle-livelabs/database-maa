@@ -6,7 +6,7 @@ Oracle Zero Downtime Migration requires you to create a placeholder target datab
 
 The placeholder target database gets overwritten with the source database files during migration.
 
-Please note as of Zero Downtime Migration Release 21.3 , only Grid Infrastructure-based database services are supported as targets. For example, an LVM-based instance or an instance created in compute node without Grid Infrastructure are not supported targets.
+Please note as of Zero Downtime Migration Release 26.1 , only Grid Infrastructure-based database services are supported as targets. For example, an LVM-based instance or an instance created in compute node without Grid Infrastructure are not supported targets.
 
 You should use the recommended console/command line/APIs for creation of a target placeholder database.
 
@@ -50,7 +50,7 @@ In this lab
 
    Type **. oraenv** and press **Enter**. 
     
-   Press Enter when asked for **ORACLE\_SID** (Enter your ORACLE\_SID in case if it is different).
+   Press **Enter** when asked for **ORACLE\_SID** (Enter your ORACLE\_SID in case if it is different).
 
    Type **sqlplus "/as sysdba"**  and press **Enter** to connect to source database as SYS user.
 
@@ -125,7 +125,7 @@ In this lab
 
 2. Select **Software images** on the left hand side of new screen.
 
-   Select the appropriate compartment and then click on **Create software image** under **Software Images**.
+   Select the appropriate compartment and then click on **Create software image** under **Software images**.
 
    ![Image showing compartment selection ](./images/lab3-t2-s2.png)
 
@@ -143,15 +143,13 @@ In this lab
 
    Database version: 19c (same as the major version of your source database).
 
-   Database Version Release Update: **19.32.0.0.0** ( Please ensure that you are selecting a version which is same or higher version than source database).
+   Database Version Release Update: **19.33.0.0.0** ( Please ensure that you are selecting a version which is same or higher version than source database).
 
    one-off patches : Specify the one-off patches applicable on the target database home. You can leave it null for this Lab since there are no specific one-off patches applied on source database. Alternatively , you can also upload the patch inventory from source database , you don't need to do this for this lab.
 
    ![Image showing database version selected for Image ](./images/lab3-t2-s4.png)
 
    Select **Create** to proceed with image creation.
-
-   You may get a new screen asking you to confirm the risk of selecting a database version which is N-1 where N is the latest RU.
 
    Please wait for the completion of this task before proceeding to the next task.
    
@@ -314,6 +312,6 @@ You may now **proceed to the next lab**.
 
 ## Acknowledgements
 * **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
-* **Last Updated By/Date** - Amalraj Puthenchira, November 2026
+* **Last Updated By/Date** - Amalraj Puthenchira, December 2026
 
 

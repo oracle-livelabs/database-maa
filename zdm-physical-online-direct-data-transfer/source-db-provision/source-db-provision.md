@@ -9,7 +9,7 @@ Estimated Time: 20 minutes
 In this lab
 
 * You will create a Virtual Cloud Network in Oracle Cloud Infrastructure.
-* You will create a Subnet in the Virtual Cloud Network.
+* You will create a subnet in the Virtual Cloud Network.
 * You will provision source database using Oracle Marketplace image available in Oracle Cloud Infrastructure.
 
 ### Prerequisites
@@ -18,7 +18,7 @@ In this lab
 
 ## Task 1 : Confgure Virtual Cloud Network and Subnet
 
-In this task you will create a new Virtual Cloud Network , create a private subnet inside the VCN and also configure it . You will use this subnet later to host source database compute , target database system and ZDM service host.
+In this task you will create a new Virtual Cloud Network (VCN) , create a private subnet and also configure it . You will use this subnet later to host source database compute , target database system and ZDM service host.
 
 1. Login to your Oracle Cloud Console.
 
@@ -53,7 +53,7 @@ In this task you will create a new Virtual Cloud Network , create a private subn
 
    Name: **zdm-vcn-priv**
 
-   Create in Compartment: Same compartment as **zdm-vcn**(VCN).
+   Create in Compartment: Same compartment as **zdm-vcn(VCN)**.
 
    Subnet Type: Regional
 
@@ -61,7 +61,7 @@ In this task you will create a new Virtual Cloud Network , create a private subn
 
    IPv4 CIDR Block: **10.20.17.0/25**
 
-   Route Table Compartment: Same compartment as **zdm-vcn** VCN
+   Route Table Compartment: Same compartment as **zdm-vcn(VCN)**
 
    Route Table: **Default Route Table for zdm-vcn**
 
@@ -71,7 +71,7 @@ In this task you will create a new Virtual Cloud Network , create a private subn
 
    DHCP Options: Leave it to default selection
 
-   Security List compartment: sSame compartment as **zdm-vcn** VCN
+   Security List compartment: Same compartment as **zdm-vcn(VCN)**
 
    Security List: **Default Security List for zdm-vcn**
 
@@ -88,7 +88,7 @@ In this task you will create a new Virtual Cloud Network , create a private subn
 
    ![Image showing Create Service Gateway Option](./images/lab2-t1-s4-a.png " ")
 
-   Enter below details On **Create Service Gateway** window.
+   Enter below details on **Create Service Gateway** window.
 
    Name: **zdm-vcn-sg**
 
@@ -241,13 +241,15 @@ In this task you will create a new Virtual Cloud Network , create a private subn
 
     Please refer the value of RACPASSWORD variable in file /u01/ocidb/params.ini for SYS,SYSTEM,PDBADMIN and SYSMAN password.
 
+    It is highly recommended to change the password of SYS and other users to a password of your choice.
+
     
     
 You may now **proceed to the next lab**.
 
 ## Acknowledgements
 * **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
-* **Last Updated By/Date** - Amalraj Puthenchira, November 2026
+* **Last Updated By/Date** - Amalraj Puthenchira, December 2026
 
 
 

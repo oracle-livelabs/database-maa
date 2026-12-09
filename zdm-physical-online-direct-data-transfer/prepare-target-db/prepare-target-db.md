@@ -99,7 +99,7 @@ In this lab
 
    Compare the values of timezone collected in step i and ii and ensure target timezone is same or higher than source database.
 
-   Target database timezone is 45 in the above sample output which is higher than the source version of 32 which means no further action is to be taken.
+   Target database timezone is 46 in the above sample output which is higher than the source version of 32 which means no further action is to be taken.
    
    If the target timezone version is lower than the source database, follow the below document to do the timezone upgrade for an Oracle 19c target database.
 
@@ -161,7 +161,7 @@ In this lab
 
    Please follow the below steps if you have provisioned the target database using methods not mentioned in this lab.
 
-   Check the size of the target database ASM diskgroup (or File System) where you plan to keep the database files to ensure adequate storage has been provisioned and available on the target database server.
+   Check the size of the target database ASM diskgroup where you plan to keep the database files to ensure adequate storage has been provisioned and available on the target database server.
 
    Below is a sample output of lsdg (command to check diskgroup details) command which can be used to check the free space of an ASM diskgroup.
 
@@ -234,7 +234,7 @@ In this lab
     Execute below command to check the password file location.
 
     ```text
-    copy>
+    <copy>
     srvtl config database -d ORCL_T
     </copy>   
     ```
@@ -252,7 +252,7 @@ In this lab
     Execute below command.
 
     ```text
-    copy>
+    <copy>
     asmcmd pwcopy --dbuniquename ORCL_T /u01/app/oracle/product/19.0.0.0/dbhome_1/dbs/orapwORCL +DATA/ORCL_T/PASSWORD/orapwORCL -f
     </copy>   
     ```
@@ -268,7 +268,7 @@ In this lab
     As grid user execute below.
 
     ```text
-    copy>
+    <copy>
     asmcmd ls -l +DATA/ORCL_T/PASSWORD/orapwORCL
     </copy>   
     ```
@@ -284,7 +284,7 @@ In this lab
     Execute below command to update cluster.
 
     ```text
-    copy>
+    <copy>
     srvctl modify database -db ORCL_T -pwfile +DATA/ORCL_T/PASSWORD/pwdorcl_t.276.1251467625
     </copy>   
     ```
@@ -294,7 +294,7 @@ In this lab
     Execute below command to veriy the location.
 
     ```text
-    copy>
+    <copy>
     srvctl config database -d ORCL_T
     </copy>   
     ```
@@ -308,5 +308,5 @@ You may now **proceed to the next lab**.
 
 ## Acknowledgements
 * **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
-* **Last Updated By/Date** - Amalraj Puthenchira, November 2026
+* **Last Updated By/Date** - Amalraj Puthenchira, December 2026
 

@@ -286,7 +286,7 @@ In this lab
 
     ```text
     <copy>
-    srvctl modify database -db ORCL_T -pwfile password_file_in_omf_format
+    srvctl modify database -db ORCL_T -pwfile password_file_in_OMF_format
     </copy>   
     ```
     Replace **password\_file\_in\_OMF\_format** with the password file with full path in OMF format from previous step.

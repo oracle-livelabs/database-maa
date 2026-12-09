@@ -253,10 +253,10 @@ In this lab
 
     ```text
     <copy>
-    asmcmd pwcopy --dbuniquename ORCL_T passowrd_file_with _fullpath +DATA/ORCL_T/PASSWORD/orapwORCL -f
+    asmcmd pwcopy --dbuniquename ORCL_T passowrd_file_with_full_path +DATA/ORCL_T/PASSWORD/orapwORCL -f
     </copy>   
     ```
-    Replace **password_file_with_fullpath** with the password file details from previous step.
+    Replace **password\_file\_with\_full\_path** with the password file details from previous step.
 
     Below is sample output.
 
@@ -289,11 +289,11 @@ In this lab
     srvctl modify database -db ORCL_T -pwfile password_file_in_omf_format
     </copy>   
     ```
-    Replace **password_file_in_OMF_format** with the password file with full path in OMF format from previous step.
+    Replace **password\_file\_in\_OMF\_format** with the password file with full path in OMF format from previous step.
 
     Below is sample command used.
 
-    srvctl modify database -db ORCL_T -pwfile +DATA/ORCL_T/PASSWORD/pwdorcl_t.276.1251467625
+    srvctl modify database -db ORCL\_T -pwfile +DATA/ORCL\_T/PASSWORD/pwdorcl_t.276.1251467625
 
 
 

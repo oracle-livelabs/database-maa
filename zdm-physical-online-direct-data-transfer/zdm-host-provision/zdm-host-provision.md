@@ -15,117 +15,180 @@ In this lab
 
 * All previous labs have been successfully completed.
 
-## Task 1 : Provision ZDM Compute Instance
+## Task 1 : Provision ZDM compute instance
 
-1. Navigate to compute instance in Oracle Console.
+1. Navigate to compute instance in OCI Console.
 
     Click the **Navigation Menu** in the upper left, navigate to **Compute** and then select **Instances**.
 
-    ![Image showing navigation to compute instance](./images/navigate-to-compute.png)
+    ![Image showing navigation to compute instance](./images/lab4-t1-s1.png)
 
-2. Select **Compartment**.
+2. Select **Create Instance**.
 
-    Select the appropriate compartment on the left side of the console.
+    ![Image showing option to create compute instance](./images/lab4-t1-s2.png)
 
-    ![Image showing the selection of compartment](./images/compartment.png)
+3. Provide basic information.
 
-3. Click on **Create Instance**.
+    Name: **zdm-host**
+   
+    Create in compartment: **select appropriate compartment**
 
-    ![Image showing option to create compute instance](./images/create-instance.png)
+    Placement: Leave it to default
 
-4. Enter **Name** for compute.
+    ![Image showing the name to be entered for compute](./images/lab4-t1-s3.png)
 
-    Enter **zdm-host** as name for compute and select appropriate **compartment** if it is not already done.
+  4. Image selection.
 
-    ![Image showing the name to be entered for compute](./images/compute-name.png)
+      Under **Image and Shape** , select **Change image**.
 
-5. Leave the **Placement** section as it is.
+      ![Image showing the option to change the image for compute](./images/lab4-t1-s4-a.png)
 
-6. Select correct image.
+      Select **Oracle Linux**
 
-    Under **Image and Shape** , click on **Change image**.
+      ![Image showing the OS image selected for compute](./images/lab4-t1-s4-b.png)
 
-    ![Image showing the option to change the image for compute](./images/os-image.png)
+      Select **Oracle Linux 8**
 
-    Select **Oracle Linux 8** and click on **Select Image**.
+      ![Image showing the OS image selected for compute](./images/lab4-t1-s4-c.png)
 
-    ![Image showing the OS image selected for compute](./images/os-selected.png)
+      Finalize the image by selecting **Select image**
 
-7. Select VCN and Subnet.
+5. Shape selection.
 
-    Under **Networking** , Select **ZDM-VCN** as VCN and **Public Subnet-ZDM-VCN** as subnet.
+    You can either leave the **Shape** to default one or choose another one based on your requirement.
 
-    ![Image showing network selected](./images/network.png)
+    Below is the detault selection.
 
-8. Upload SSH Keys.
+    ![Image showing the OS image selected for compute](./images/lab4-t1-s5.png)
+
+    Select **Next** to proceed to **Security**.
+
+6. Security configuration.
+
+    Leave security configuration to default.
+
+    ![Image showing the OS image selected for compute](./images/lab4-t1-s6.png)
+
+    Proceed to **Networking** by selecting **Next**.
+
+7. Networking configuration.
+
+    Make below selections.
+
+    Primary network: **Select existing virtual cloud network**
+
+    Virtual cloud network compartment: Compartment for **zdm-vcn**
+
+    Virtual Cloud Network: **zdm-vcn**
+
+    Subnet compartment: Compartment of subnet **zdm-vcn-priv** (same as the **zdm-vcn** compartment for this lab)
+
+    Subnet: **zdm-vcn-priv(regional)**
+   
+    ![Image showing network selected](./images/lab4-t1-s7-a.png)
+  
+    Leave the Private and Public IP assignment to default.
+
+    ![Image showing network selected](./images/lab4-t1-s7-b.png)
+
+    ![Image showing network selected](./images/lab4-t1-s7-c.png)
 
     Under **Add SSH keys** , upload the public ssh key generated in Lab 1.
 
-    ![Image showing option to upload ssh kesy](./images/ssh.png)
+    ![Image showing option to upload ssh kesy](./images/lab4-t1-s7-d.png)
 
-9. Specify custom boot volume.
+    Proceed to **Storage** by selecting **Next**.
 
-    Under **Boot volume** , select **Specify a custom boot volume size** and specify 150.
+8. Specify custom boot volume.
 
-    ![Image showing custom boot volume size](./images/boot.png)
+    Under **Boot volume** , Enable **Specify a custom boot volume size and performance setting** and specify **100** for **Boot volume size**.
 
-10. Click on **Create** to start the provisioning of compute.
+    ![Image showing custom boot volume size](./images/lab4-t1-s8.png)
 
-   In less than a few minutes ZDM compute instance will be provisioned.
+    Proceed to **Review** by selecting **Next**.
+   
+9. Review configuration.
 
-## Task 2 : Configure ZDM Service
+    Review the details and proceed with compute creation by selecting **Create**.
 
-1. Login to ZDM host using the Public IP and ssh key file.
+    ![Image showing custom boot volume size](./images/lab4-t1-s9.png)
 
-    ![Image showing Public IP for ZDM host ](./images/ip.png)
+    In less than a few minutes ZDM compute instance will be provisioned.
 
-2. Expand the root FS.
+## Task 2 : Configure ZDM service
+
+1. Obtain private IP of ZDM host.
+
+    Click the Navigation Menu in the upper left, navigate to Compute and then select Instances.
+
+    ![Image showing private IP for ZDM host ](./images/lab4-t2-s1-a.png)
+
+    Make a note of the private ip of **zdm-host**.
+
+    ![Image showing private IP for ZDM host ](./images/lab4-t2-s1-b.png)
+
+2. Login to ZDM host using the private IP and ssh key file.
+
+    Use a command similar to below to access the zdm-host from cloud shell or from a host which has access to **zdm-vcn**.
+
+    ```text
+     <copy>
+     ssh -i <private-key> opc@<private_ip>
+     </copy>
+     ```
+
+3. Perform latest OS updates.
+
+    It is recommended to perform update of all available packages.
+
+    Execute below command.
+
+     ```text
+      <copy>
+      sudo dnf update -y
+      </copy>
+     ```
+   
+    Below is sample output (truncated).
+
+    ![Image showing output of dnf update](./images/lab4-t2-s3.png)
+
+4. Expand the root FS.
 
     Execute below command as **opc** user and **press y and Enter** when asked.
 
     **sudo /usr/libexec/oci-growfs**
 
-    You will see an output similar to the one below.
+    You will see an output(truncated) similar to the one below.
 
-    ![Image showing command to expand root FS](./images/expand-fs.png)
+    ![Image showing command to expand root FS](./images/lab4-t2-s4.png)
 
-3. Check the existence of required packages for ZDM.
+5. Install required packages.
 
-    ZDM software requires below packages to be installed.
-
-    glibc-devel
-
-    expect
-
-    unzip
-
-    libaio
-
-    libnsl
-
-    Execute the below command to identify already installed packages.
+    Execute the below command to install required packages for ZDM.
 
      ```text
-     yum list installed glibc-devel expect unzip libaio libnsl
+     <copy>
+     sudo dnf install -y oraclelinux-developer-release-el8 \
+     libnsl \
+     perl \
+     unzip \
+     glibc-devel \
+     expect \
+     libaio \
+     ncurses-compat-libs \
+     ncurses-devel \
+     numactl-libs \
+     openssl \
+     mlocate \
+     bind-utils
+     </copy>
      ```
+    You will receive an output(truncated) similar to the one below.
 
-     You will receive an output similar to the one below which shows glibc-devel, libaio , libnsl and unzip are alraady installed.
+    ![Image showing pre installed packages for ZDM ](./images/lab4-t2-s5.png)
 
-     ![Image showing pre installed packages for ZDM ](./images/preinstalled-package.png)
-
-4. Install missing packages.
-
-    We have seen that **expect** package is missing as per output of previous step.
-
-    Install the **expect** package using commands below.
-
-    **sudo yum install -y expect**
-
-    Sample output is shown below.
-
-    ![Image showing installation of expect package](./images/expect-install.png)
-
-5. Create user, group and directories required for ZDM.
+6. Create user, group and directories required for ZDM.
 
     Switch to **root** user using below command.
 
@@ -136,134 +199,111 @@ In this lab
      ```text
      groupadd zdm
      useradd -g zdm zdmuser
-     mkdir -p /home/zdmuser/zdminstall
      mkdir /home/zdmuser/zdmhome
      mkdir /home/zdmuser/zdmbase
-     chown -R zdmuser:zdm /home/
+     chown zdmuser:zdm /home/zdmuser/zdmhome
+     chown zdmuser:zdm /home/zdmuser/zdmbase
+     </copy>
      ```
-
-6. Download ZDM software.
+7. Download ZDM software.
 
     Download the ZDM software from below URL.
 
-   <https://www.oracle.com/database/technologies/rac/zdm-downloads.html/>
+    <https://www.oracle.com/database/technologies/rac/zdm-downloads.html/>
 
-7. Upload ZDM software to ZDM host.
+8. Upload ZDM software to ZDM host.
 
     Upload the software(.zip file) to /tmp directory in ZDM host.
 
     Ensure that all users can read the .zip file.
 
-8. Unzip the ZDM software.
+9. Unzip the ZDM software.
 
+    Login to **zdm-host** using private IP and key file.
+   
     Switch user to **zdmuser** using below command.
 
     **sudo su - zdmuser**
 
-    Unzip the ZDM software under /tmp directory.
+    Below is sample output.
 
-    Note down the directory path of unzipped folder , it will be **/tmp/zdm21.x** for **ZDM 21.x** , Please note this is a generic placeholder name for ZDM software and make sure to use the latest version available.
+    ![Image showing unzip for ZDM zip file ](./images/lab4-t2-s9.png)
 
-9. Install ZDM software.
+    Note down the directory path of unzipped folder , it will be **/tmp/zdm26.x** for **ZDM 26.x** , Please note this is a generic placeholder name for ZDM software and make sure to use the latest version available.
 
-    Change directory to ZDM software unzipped location using below command.
+10. Install ZDM software.
 
-    cd /tmp/zdm21.x
+     Change directory to ZDM software unzipped location using below command.
 
-    Execute the below command to install ZDM software.
-
+     cd /tmp/zdm26.x
+   
+     Execute the below command to install ZDM software.
+   
      ```text
-     ./zdminstall.sh setup oraclehome=/home/zdmuser/zdmhome oraclebase=/home/zdmuser/zdmbase ziploc=/tmp/zdm21.x/zdm_home.zip -zdm
+     <copy>
+     ./zdminstall.sh setup oraclehome=/home/zdmuser/zdmhome oraclebase=/home/zdmuser/zdmbase ziploc=/tmp/zdm26.x/zdm_home.zip
+     </copy>
      ```
 
      This will take couple of minutes.
 
+     Below is sample output.
+     
+     ![Image showing unzip for ZDM zip file ](./images/lab4-t2-s10-a.png)
+
+
      You will see output as below when ZDM service setup has been completed.
 
-     ![Image showing ZDM service setup completion](./images/zdmservice.png)
+     ![Image showing ZDM service setup completion](./images/lab4-t2-s10-b.png)
 
-10. Start ZDM service.
+11. Start ZDM service.
 
-    Navigate using below command.
+     Navigate using below command.
 
-    **cd /home/zdmuser/zdmhome/bin**
+     **cd /home/zdmuser/zdmhome/bin**
 
-    Execute below command to start ZDM.
+     Execute below command to start ZDM.
 
-    **./zdmservice start**
+     **./zdmservice start**
 
-    You will receive similar output as below once ZDM has been successfully started.
+     Below is sample output.
 
-    ![Image showing successful start of ZDM service](./images/zdm-service-start.png)
+     ![Image showing successful start of ZDM service](./images/lab4-t2-s11.png)
 
-11. Check ZDM service status.
+12. Check ZDM service status.
 
-    Execute below command to see the ZDM servive status.
+     Execute below command to see the ZDM servive status.
 
-    **./zdmservice status**
+     **./zdmservice status**
 
-    Sample output is given below.
+     Sample output is given below.
 
-    ![Image showing ZDM service status](./images/zdm-service-status.png)
+     ![Image showing ZDM service status](./images/lab4-t2-s12.png)
 
-    You have successfuly installed ZDM software , please proceed to next task.
+     You have successfuly installed ZDM software , please proceed to next task.
 
-## Task 3 : Configure SSH Connectivity from ZDM Host to Source and Target DB System
+## Task 3 : Configure SSH connectivity from ZDM host to source and target database servers
 
-   Please follow the below steps to enable SSH connectivity from ZDM service host to Source and Target DB system.
+   Please follow the below steps to enable SSH connectivity from ZDM service host to source and target DB system.
 
-1. Allow incoming connection on port 22 for Source and Target database subnet.
+1. Allow incoming connection on port 22 for source and target database subnet.
 
-    You have deployed source database , target database and ZDM service host into the same Public subnet for the purpose of this lab.
+    You have deployed source database , target database and ZDM service host into the same private subnet for the purpose of this lab.
 
-    You need to ensure that incoming connection on port 22 is not blocked on Subnet level.
+    You need to ensure that incoming connection on port 22 is not blocked on subnet level.
 
-    No action needs to be taken for this lab since port 22 is already open by default for the Public subnet configured in this lab.
+    No action needs to be taken for this lab since port 22 is already open by default for the private subnet configured in this lab.
 
     However, you may need to take care of opening port 22 if your source and target deployment is different compared to the one specified in this lab.
 
-2. Enable Source and Target hostname resolution from ZDM service host.
+2. Enable source and target database system hostname resolution from ZDM service host.
 
-    You can enable Source and Target hostname resolution by adding the correspnding Database System IP and FQDN Details to **/etc/hosts** file in ZDM service host.
+    ZDM requires hostname resolution for source and target database servers.
 
-    Please follow below steps.
+    This is typically accomplished by adding the respective hostname and IP address of source and target to the **/etc/hosts** file of ZDM service host.
 
-    a. Collect Source Database System details.
-
-    Click the **Navigation Menu** in the upper left, navigate to **Compute** and then select **Instances**.
-
-    ![Image showing navigation to compute instance](./images/navigate-to-compute.png)
-
-    Click on the **ZDM-Source-DB** compute host as shown below.
-
-    ![Image showing list of compute instances](./images/compute-list.png)
-
-    Note down the **Private IP** and **Internal FQDN** under Primary VNIC section.
-
-    ![Image showing private ip and  of source](./images/source-ip-fqdn.png)
-
-    b. Collect Target Database System details.
-
-    Click the **Navigation Menu** in the upper left, navigate to **Oracle Database** and then select **Oracle Base Database (VM,BM)**.
-
-    ![Image showing navigation to Oracle Base Database](./images/navigate-oracle-base.png)
-
-    Click on **zdm-target-db**.
-
-    Click on **Nodes** under **Resources** section and note down the **Private IP** and **FQDN**.
-
-    ![Image showing private ip and fqdn of target database](./images/target-ip-fqdn.png)
-
-    c. Modify **/etc/hosts** file  in ZDM service host.
-
-    Open the /etc/hosts file for editing using **sudo vi /etc/hosts** command as opc user.
-
-    Insert Source and Target database system private IP and FQDN details to **/etc/hosts** file and save it.
-
-    Sample output after editing is shown below.
-
-    ![Image showing contents of hosts file](./images/etc-host.png)
-
+    You don't have to do this for this lab since all the components are in same VCN.
+  
 3. Copy the private SSH key to ZDM host.
 
     Copy the SSH private key generated in lab 1 to ZDM service host under **zdmuser** home (/home/zdmuser).
@@ -276,27 +316,40 @@ In this lab
 
     chmod 600 **key\_file\_name**
 
-4. Verify SSH connectivity from ZDM servive host to Source and Target DB system.
+4. Verify SSH connectivity from ZDM servive host to source and target DB system.
 
-   i. Execute the below command to test the ssh connectivity from ZDM service host to source database system.
+    i. Execute the below command to test the ssh connectivity from ZDM service host to source database system.
 
-   **ssh -i key\_file\_name opc@zdm-source-db**
+     **ssh -i key\_file\_name opc@zdm-source-db**
 
-   You will be logged in to the Source DB system if the connectivity is successful as shown below.
+     Enter **yes** for below question.
+   
+     **Are you sure you want to continue connecting?**
 
-   ![Image showing successful ssh connectivity from zdm to source](./images/ssh-source-login.png)
+    You will be logged in to the source DB system if the connectivity is successful as shown below.
 
-   ii. Execute the below command to test the ssh connectivity from ZDM service host to Target database system.
+    ![Image showing successful ssh connectivity from zdm to source](./images/lab4-t3-s4-i.png)
 
-   **ssh -i key\_file\_name opc@zdm-target-db**
+    Enter **exit** to come out of source db server.
 
-   You will be logged in to the Target DB system if the connectivity is successful as shown below.
+    ii. Execute the below command to test the ssh connectivity from ZDM service host to target database system.
 
-   ![Image showing successful ssh connectivity from zdm to target](./images/ssh-target-login.png)
+     **ssh -i key\_file\_name opc@zdm-target-db**
+
+     Enter **yes** for below question.
+   
+     **Are you sure you want to continue connecting?**
+
+     You will be logged in to the target DB system if the connectivity is successful as shown below.
+
+     ![Image showing successful ssh connectivity from zdm to target](./images/lab4-t3-s4-ii.png)
 
 You may now **proceed to the next lab**.
 
 ## Acknowledgements
+* **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
+* **Last Updated By/Date** - Amalraj Puthenchira, December 2026
 
-* **Author** - Amalraj Puthenchira, Cloud Data Management Modernise Specialist, EMEA Technology Cloud Engineering
-* **Last Updated By/Date** - Sinan Petrus Toma, May 2026
+
+
+

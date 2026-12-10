@@ -10,7 +10,7 @@ In this lab
 
 * You will prepare a response file for database migration.
 
-* You will evaluate a database migration.
+* You will perform a database migration evalution.
 
 * You will perform the actual database migration.
 
@@ -18,21 +18,21 @@ In this lab
 
 * All previous labs have been successfully completed.
 
-## Task 1 : Prepare Response File
+## Task 1 : Prepare response file
 
 1. Login to ZDM service host.
 
-   Login to ZDM service host using Public IP and ssh key.
+    Login to ZDM service host using private IP and ssh key.
 
 2. Switch user to **zdmuser**.
 
-   Switch user to **zdmuser** using below command.
+    Switch user to **zdmuser** using below command.
 
-   **sudo su - zdmuser**
+    **sudo su - zdmuser**
       
 3. Prepare a response file.
 
-   Below is a sample response file which you can use for ZDM Physical Online Migration with Direct Data Transfer.
+    Below is a sample response file which you can use for ZDM Physical Online Migration with Direct Data Transfer.
    
     ```text 
     <copy>
@@ -47,97 +47,113 @@ In this lab
     </copy>
     ```
 
-   Below is a brief description of the parameters used in the above response file.
+    Below is a brief description of the parameters used in the above response file.
 
-   TGT\_DB\_UNIQUE\_NAME - Value of target database DB\_UNIQUE\_NAME (ORCL\_T is the one for this lab).
+    TGT\_DB\_UNIQUE\_NAME - Value of target database DB\_UNIQUE\_NAME (ORCL\_T is the one for this lab).
 
-   MIGRATION\_METHOD - Specifies the migration method used (ONLINE\_PHYSICAL is used in this lab).
+    MIGRATION\_METHOD - Specifies the migration method used (ONLINE\_PHYSICAL is used in this lab).
 
-   DATA\_TRANSFER\_MEDIUM - Specifies the media used for source database backup (DIRECT Data Trasfer is used in this lab).
+    DATA\_TRANSFER\_MEDIUM - Specifies the media used for source database backup (DIRECT Data Trasfer is used in this lab).
 
-   DM\_RMAN\_DIRECT\_METHOD - specifies the RMAN method (restore from service or active duplicate) to use when 
-   DATA\_TRANSFER\_MEDIUM=DIRECT data transfer method is specified. We are using RESTORE\_FROM\_SERVICE in this lab.
+    ZDM\_RMAN\_DIRECT\_METHOD - specifies the RMAN method (restore from service or active duplicate) to use when 
+    DATA\_TRANSFER\_MEDIUM=DIRECT data transfer method is specified. We are using RESTORE\_FROM\_SERVICE in this lab.
 
-   ZDM\_SRC\_DB\_RESTORE\_SERVICE\_NAME - specifies the fully qualified name of the service on the source database to be used for an online physical migration
+    ZDM\_SRC\_DB\_RESTORE\_SERVICE\_NAME - specifies the fully qualified name of the service on the source database to be used by RMAN.
 
-   PLATFORM_TYPE - Specifies the target database platform (VMDB is used for this lab which indicates target platform is Oracle Cloud Infrastructure(OCI) virtual machine or bare metal).
+    PLATFORM_TYPE - Specifies the target database platform (VMDB is used for this lab which indicates target platform is Oracle Cloud Infrastructure(OCI) virtual machine or bare metal).
 
-   SHUTDOWN_SRC - Specifies whether or not to shut down the source database after migration completes (TRUE indicates source database will be shutdown after migration).
+    SHUTDOWN_SRC - Specifies whether or not to shut down the source database after migration completes (TRUE indicates source database will be shutdown after migration).
 
-   Please refer below document for more details about each parameter.
+    Please refer below document for more details about each parameter.
 
-   https://docs.oracle.com/en/database/oracle/zero-downtime-migration/index.html
+    https://docs.oracle.com/en/database/oracle/zero-downtime-migration/index.html
 
-   Save the response file parameters to a file named as **physical\_online.rsp** under directory **/home/zdmuser**.
+    Save the response file parameters to a file named as **physical\_online.rsp** under directory **/home/zdmuser**.
 
-   Please note that this lab is using minimal parameters for migration , however more flexibility and control can be achieved by using other available options in the below document.
+    Please note that this lab is using minimal parameters for migration , however more flexibility and control can be achieved by using other available options in the below document.
 
-   https://docs.oracle.com/en/database/oracle/zero-downtime-migration/index.html
+    https://docs.oracle.com/en/database/oracle/zero-downtime-migration/index.html
 
    
-## Task 2 : Start Database Migration Evaluation
+## Task 2 : Perform database migration evaluation.
+
+Database migration evaluation allows you to check whether the pre-requisites for the migration is in place. This will not initiate any migration , it will simply perform the checks.
 
 1. Login to ZDM service host.
 
-   Login to ZDM service host using Public IP and private key file.
+    Login to ZDM service host using private IP and private key file.
 
-   Switch user to **zdmuser** using below command.
+    Switch user to **zdmuser** using below command.
 
-   **sudo su - zdmuser**
+    **sudo su - zdmuser**
 
 2. Check the status of ZDM service.
 
-   Execute below commands.
+    Execute below commands.
 
-   **export ZDM_HOME=/home/zdmuser/zdmhome**
+    **export ZDM_HOME=/home/zdmuser/zdmhome**
 
-   **$ZDM_HOME/bin/zdmservice status**
+    **$ZDM_HOME/bin/zdmservice status**
 
-   If you see similar output as below which shows **Running** as **false**, then the ZDM service is down.
+    Ensure that **Running** shows as **true** as below.
 
-   ![Image showing zdm servive status output](./images/zdm-service-status.png)
+    ![Image showing zdm servive status output](./images/lab7-t1-s2.png)
 
-   Please use the below command to start the ZDM service.
+    If **Running** shows as **false** which means ZDM service is in stopped status and you need to start it. 
+   
+    Please use the below command to start the ZDM service.
 
-   **$ZDM_HOME/bin/zdmservice start**
+    **$ZDM_HOME/bin/zdmservice start**
 
 3. Prepare command for ZDM Physical Online Migration Evaluation.
 
-   Use the below sample command for ZDM database migration evaluation and update it as per your environment.
+    Use the below sample command for ZDM database migration evaluation and update it as per your environment.
 
     ```text
     <copy>
-    $ZDM_HOME/bin/zdmcli migrate database -sourcesid ORCL -sourcenode zdm-source-db -srcauth zdmauth -srcarg1 user:opc -srcarg2 identity_file:/home/zdmuser/mykey.key -srcarg3 sudo_location:/bin/sudo -targetnode zdm-target-db -rsp /home/zdmuser/physical_online.rsp -tgtauth zdmauth -tgtarg1 user:opc -tgtarg2 identity_file:/home/zdmuser/mykey.key -tgtarg3 sudo_location:/usr/bin/sudo -eval
+    $ZDM_HOME/bin/zdmcli migrate database \
+    -sourcesid ORCL \
+    -sourcenode zdm-source-db \
+    -srcauth zdmauth -srcarg1 user:opc -srcarg2 identity_file:/home/zdmuser/mykey.key -srcarg3 sudo_location:/bin/sudo \
+    -targetnode zdm-target-db \
+    -rsp /home/zdmuser/physical_online.rsp \
+    -tgtauth zdmauth -tgtarg1 user:opc -tgtarg2 identity_file:/home/zdmuser/mykey.key -tgtarg3 sudo_location:/usr/bin/sudo \
+    -ignoremissingpatches <JDK bundle patch number of source> \
+    -eval
     </copy>
     ```
   
-   Below is a brief description of the parameters used in above command.
+    Below is a brief description of the parameters used in above command.
 
-   -sourcesid  - ORACLE_SID of the source single instance database without Grid Infrastructure.
+    -sourcesid  - ORACLE_SID of the source single instance database without Grid Infrastructure.
 
-   -srcauth    - Specify the plug-in-name to access the source database server.
+    -srcauth    - Specify the plug-in-name to access the source database server.
 
-      This lab is using **zdmauth** which requires below arguments.
+    This lab is using **zdmauth** which requires below arguments.
 
-      * -srcarg1 user:source\_database\_server\_login\_user_name
+      * -srcarg1 user: User with sudo privileges used for login to source database.
 
-      * -srcarg2 identity\_file:ZDM\_installed\_user\_private\_key\_file\_location
+      * -srcarg2 identity\_file: location of private ssh key(in zdm host) of user specified in srcarg1
 
-      * -srcarg3 sudo\_location:sudo\_location
+      * -srcarg3 sudo\_location: location of sudo command
                  
    -targetnode - Host name of the target database server.
 
-   -rsp        - Location of the Zero Downtime Migration response file.
+   -rsp        - Location of the ZDM response file.
 
    -tgtauth    - Specify the plug-in-name to access target database server.
 
-      This lab is using **zdmauth** which requires below arguments.
+    This lab is using **zdmauth** which requires below arguments.
 
-      * -tgtarg1 user:target\_database\_server\_login\_user_name
+      * -tgtarg1 user: User with sudo privileges used for login to target database
 
-      * -tgtarg2 identity_file:ZDM\_installed\_user\_private\_key\_file\_location 
+      * -tgtarg2 identity_file: location of private ssh key(in zdm host) of user specified in tgtarg1
 
-      * -tgtarg3 sudo_location:sudo\_location
+      * -tgtarg3 sudo_location: location of sudo 
+      
+    -ignoremissingpatches - This parameter is used to specify the patches that are not available in target home compared to source database. You may not need this parameter in case your source and target database are in same version and you have included all one-off patches in source during the database software used for target db creation.
+    
+    We are using this parameter in this lab since target database is on a different RU compared to source and the JDK bundle patch number of target is different compared to source. Please refer the source database JDK bunlde patch collected in Lab 3. Please note that it is fine to use this parameter since target home has latest JDK bundle patch for the corresponding database RU.
 
     -eval       - Evaluates the migration job without actually running the migration job against the source and target.
 
@@ -147,71 +163,73 @@ In this lab
 
 4. Perform database migration evaluation.
 
-   Please proceed with the migration evaluation once you have the command given in step 3 updated for your environment.
+    Please proceed with the migration evaluation once you have the command given in step 3 updated for your environment.
 
-   ![Image showing execution of migration evaluation command](./images/mig-eval-start.png)
+    ![Image showing execution of migration evaluation command](./images/lab7-t2-s4.png)
 
-   Please provide the SYS password of source database when asked.
+    Please provide the SYS password of source database when asked.
 
-   Also note down the migration job ID which is 24 in this case.
+    Also note down the migration job ID which is **6** in this case.
 
 5. Monitor the database migration evaluation.
 
-   Check the status of database migration evaluation using below command.
+    Check the status of database migration evaluation using below command.
 
-   **$ZDM_HOME/bin/zdmcli query job -jobid 24**
+    **$ZDM_HOME/bin/zdmcli query job -jobid 6**
 
-   Here 24 is the jobid.
+    Here 5 is the jobid.
 
-   You will receive a similar ouput as below.
+    You will receive a similar ouput as below.
 
-   ![Image showing intermediate status of migration evaluation](./images/mig-eval-status.png)
+    ![Image showing intermediate status of migration evaluation](./images/lab7-t2-s5-a.png)
 
-   Continue to execute the status command until all phases have been completed with status **PRECHECK_PASSED** as shown below.
+    Continue to execute the status command until all phases have been completed with status **PRECHECK_PASSED** as shown below.
 
-   ![Image showing final status of migration evaluation](./images/mig-eval-final.png)
+    ![Image showing final status of migration evaluation](./images/lab7-t2-s5-b.png)
 
-## Task 3 : Start Database Migration
+## Task 3 : Start database migration
 
 1. Create **HR01.EMP** table in source database.
 
-   You will create a user called **HR01** and a table called **EMP** under PDB called **ORCLPDB** in the source database.
+    You will create a user called **HR01** and a table called **EMP** under PDB called **ORCLPDB** in the source database.
 
-   This is to enable you to perform a quick check on the success of database migration.
+    This is to enable you to perform a quick check on the success of database migration.
 
-   a. Login to source database server.
+    a. Login to source database server.
 
-   Login to source database using Public IP and ssh key.
+    Login to source database using Public IP and ssh key.
 
-   b. Login to source container database.
+    b. Login to source container database.
 
-   Switch OS user to **oracle** using below command.
+    Switch OS user to **oracle** using below command.
 
-   **sudo su - oracle**
+    **sudo su - oracle**
 
-   Set the environment to connect to your database.
+    Set the environment to connect to your database.
 
-   Type **. oraenv** and press **Enter**. 
+    Type **. oraenv** and press **Enter**. 
     
-   Enter **ORCL** when asked for **ORACLE\_SID** and then press **Enter** (Enter your ORACLE\_SID if that is different from ORCL).    
+    Enter **ORCL** when asked for **ORACLE\_SID** and then press **Enter** (Enter your ORACLE\_SID if that is different from ORCL).    
    
-   Login to container database (CDB) using sqlplus as shown below.
+    Login to container database (CDB) using sqlplus as shown below.
    
-   ![Image showing connection to CDB using sqlplus](./images/source-cdb-connection.png)   
+    ![Image showing connection to CDB using sqlplus](./images/lab7-t3-s1-b.png)   
     
-   c. Switch to pluggable database ORCLPDB.
+    c. Switch to pluggable database ORCLPDB.
    
-   Execute below command to switch the session from container database to pluggable database.
+    Execute below commands to check the available PDBs and switch the session from container database to pluggable database.
 
-   **alter session set container=ORCLPDB;**
+    **show pdbs**
 
-   You will see similar output as shown below.
+    **alter session set container=ORCLPDB;**
 
-   ![Image showing switching the connection to pdb](./images/pdb-connection.png)
+    You will see similar output as shown below.
 
-   d. Create user and table.
+    ![Image showing switching the connection to pdb](./images/lab7-t3-s1-c.png)
+
+    d. Create user and table.
     
-   Execute below statements while you are connected to ORCLPDB.
+    Execute below statements while you are connected to ORCLPDB.
 
      ```text
      <copy>
@@ -225,13 +243,13 @@ In this lab
      </copy>
      ```
    
-   You will receive below output.
+    You will receive below output.
 
-   ![Image showing HR01 table creation ouput](./images/hr01-table-creation.png)
+    ![Image showing HR01 table creation ouput](./images/lab7-t3-s1-d.png)
 
-   d. Verify the data in HR01.EMP table.
+    e. Verify the data in HR01.EMP table.
 
-   Execute below statement when you are in ORCLPDB.
+    Execute below statement when you are in ORCLPDB.
    
      ```text
      <copy>
@@ -239,152 +257,153 @@ In this lab
      </copy>
      ```
 
-   You will receive the below output which shows that there are 2 rows in HR01.EMP table.
+    You will receive the below output which shows that there are 2 rows in HR01.EMP table.
 
-   ![Image showing output of select statement from source database](./images/source-select.png)
+    ![Image showing output of select statement from source database](./images/lab7-t3-s1-e.png)
 
-2. Verify **HR01.EMP** table in target database.
+2. Start the database migration
 
-   There is no HR01.EMP table in target database , However let's verify it.
+    You are now good to start the database migration.
 
-   a. Connect to target database server.
+    a. Login to ZDM service host.
 
-   Connect to target database server using Public IP and ssh key.
+    Login to ZDM service host using private IP and ssh key.
 
-   b. Login to target container database.
+    b. Switch user to zdmuser.
 
-   Switch user to **oracle** using below command.
+    Switch user to **zdmuser** using below command.
 
-   **sudo su - oracle**
-
-   Set the environment to connect to your database.
-
-   Type **. oraenv** and press **Enter**. 
-    
-   Enter **ORCL** when asked for **ORACLE\_SID** and then press **Enter** (Enter your ORACLE\_SID if that is different).
-
-   Login to container database(CDB) using sqlplus as shown below.
+    **sudo su - zdmuser**
    
-   ![Image showing connection to CDB using sqlplus](./images/target-cdb-connection.png)
-   
-   c. Switch to pluggable database ORCL_PDB1.
+    c. Initiate database migration.
 
-   Switch to pluggable database ORCL_PDB1 using below command. 
-   
-   **alter session set container=ORCL_PDB1;**
+    Execute below command to start the database migration and pause it after ZDM\_CONFIGURE\_DG\_SRC phase.
 
-   d. Verify existence of HR01.EMP table.
-
-   Execute the below command in pluggable database.
+    Typical workflow for ZDM physical online migration is to initiate the miration and pause it after ZDM\_CONFIGURE\_DG\_SRC phase. This allows you to build a Data Guard between source and target database while keeping the source database available for business.
 
      ```text
      <copy>
-     select * from hr01.emp;
+     $ZDM_HOME/bin/zdmcli migrate database \
+     -sourcesid ORCL \
+     -sourcenode zdm-source-db \
+     -srcauth zdmauth -srcarg1 user:opc -srcarg2 identity_file:/home/zdmuser/mykey.key -srcarg3 sudo_location:/bin/sudo \
+     -targetnode zdm-target-db \
+     -rsp /home/zdmuser/physical_online.rsp \
+     -tgtauth zdmauth -tgtarg1 user:opc -tgtarg2 identity_file:/home/zdmuser/mykey.key -tgtarg3 sudo_location:/usr/bin/sudo \
+    -ignoremissingpatches <JDK bundle patch number of source> \
+    -pauseafter ZDM_CONFIGURE_DG_SRC
      </copy>
      ```
+    Please provide the SYS password of source database when asked.
 
-   You will receive an output similar to the one below indicating that HR01.EMP table doesn't exist in target database which is expected.
+    You will receive an output similar to below one.
 
-   ![Image showing select statement output from target before migration](./images/target-select-before-migration.png)
+    ![Image showing the command to start database migration](./images/lab7-t3-s2-c.png)
 
-3. Start the database migration
-
-   You are now good to start the database migration.
-
-   You can use the same command used for database migration evaluation except that **-eval** flag is not required.
-
-   a. Login to ZDM service host.
-
-   Login to ZDM service host using Public IP and ssh key.
-
-   b. Switch user to zdmuser.
-
-   Switch user to **zdmuser** using below command.
-
-   **sudo su - zdmuser**
+    Please note down the migration job ID which is 10 in this case.
    
-   c. Initiate database migration.
+    d. Monitor the database migration using below command.
 
-   Execute below command to start the database migration.
+    **$ZDM_HOME/bin/zdmcli query job -jobid 10**
 
-     ```text
-     <copy>
-     $ZDM_HOME/bin/zdmcli migrate database -sourcesid ORCL -sourcenode zdm-source-db  -srcauth zdmauth -srcarg1 user:opc  -srcarg2 identity_file:/home/zdmuser/mykey.key -srcarg3 sudo_location:/bin/sudo -targetnode zdm-target-db -rsp /home/zdmuser/physical_online.rsp -tgtauth zdmauth -tgtarg1 user:opc  -tgtarg2 identity_file:/home/zdmuser/mykey.key -tgtarg3 sudo_location:/usr/bin/sudo
-     </copy>
-     ```
-   Please provide the SYS password of source database when asked.
+    You will get an output similar to below.
 
-   You will receive an output similar to below one.
+    ![Image showing interim migration status](./images/lab7-t3-s2-d.png)
 
-   ![Image showing the command to start database migration](./images/migration-start.png)
-
-   Please note down the migration job ID which is 25 in this case.
-   
-   d. Monitor the database migration using below command.
-
-   **$ZDM_HOME/bin/zdmcli query job -jobid 25**
-
-   You will get an output similar to below.
-
-   ![Image showing interim migration status](./images/migration-status.png)
-
-   You will see the **JOB\_TYPE** is **MIGRATE** which is different from **JOB\_TYPE** (EVAL) for the database migration evaluation.
+    You will see the **JOB\_TYPE** is **MIGRATE** which is different from **JOB\_TYPE** (EVAL) for the database migration evaluation.
       
-   Continue to monitor the status until all phases have been completed with **COMPLETED** status as shown below.
+    Continue to monitor the status until all phases until **ZDM\_DG\_CONFIGURE\_SRC** have been completed with **COMPLETED** status as shown below.
 
-   ![Image showing final status of migration](./images/migration-final.png)
+    ![Image showing final status of migration](./images/lab7-t3-s2-d-2.png)
+
+    ZDM job will be paused at this stage as expected.
+
+    You can contiue with next steps when you have decided to complete the migration which includes database switchover.
+
+3. Complete the database migration.
+
+    You need to resume the ZDM job paused earlier to complete the databse migration.
+
+    Resume the job using below command.
+
+    ```text
+       <copy>
+       $ZDM_HOME/bin/zdmcli resume job -jobid 10
+       </copy>
+     ```
+
+    Continue to monitor the job using below command until all the phases have been completed.
+
+    **$ZDM_HOME/bin/zdmcli query job -jobid 10**
+
+    Below is final status after all phases have been completed.
+
+    ![Image showing final status of migration](./images/lab7-t3-s3.png)
 
 4. Verify the database migration.
 
-   ZDM has completed the database migration as seen in the previous output.
+    ZDM has completed the database migration as seen in the previous output.
 
-   Let's verify the **HR01.EMP** table in target database.
+    Let's verify the **HR01.EMP** table in target database.
 
-   a. Connect to target database server.
+    a. Connect to target database server.
 
-   Connect to target database server using Public IP and ssh key.
+    Connect to target database server using Public IP and ssh key.
 
-   b. Login to target container database.
+    b. Login to target container database.
 
-   Switch user to **oracle** using below command.
+    Switch user to **oracle** using below command.
 
-   **sudo su - oracle**
+    **sudo su - oracle**
 
-   Set the environment to connect to your database.
+    Set the environment to connect to your database.
 
-   Type **. oraenv** and press **Enter**. 
+    Type **. oraenv** and press **Enter**. 
     
-   Enter **ORCL** when asked for **ORACLE\_SID** and then press **Enter** (Enter your ORACLE\_SID if that is different).
+    Enter **ORCL** when asked for **ORACLE\_SID** and then press **Enter** (Enter your ORACLE\_SID if that is different).
 
-   Login to container database(CDB) using sqlplus as shown below.
+    Login to container database(CDB) using sqlplus as shown below.
    
-   ![Image showing connection to CDB using sqlplus](./images/target-cdb-connection.png)
+    ![Image showing connection to CDB using sqlplus](./images/lab7-t3-s4-b.png)
+
+   c. Verify the database role.
+
+    Execute below statements.
+      
+    **show parameter db\_unique**
+      
+    **select name,database\_role from v$database;**
+
+    Below is sample output.
+     
+    ![Image showing connection to CDB using sqlplus](./images/lab7-t3-s4-c.png)
+
    
-   c. Switch to pluggable database ORCLPDB.
+    d. Switch to pluggable database ORCLPDB.
 
-   Switch to pluggable database ORCLPDB using below command. 
+    Switch to pluggable database ORCLPDB using below command. 
    
-   **alter session set container=ORCLPDB;**
+    **alter session set container=ORCLPDB;**
 
-   d. Check for number of rows in HR01.EMP table.
+    e. Check for number of rows in HR01.EMP table.
 
-   Execute below SQL query.
+    Execute below SQL query.
 
      ```text
      <copy>
      select * from hr01.emp;
      </copy>
      ```
-   If you receive similar output as below which means database migration has been successfully completed.
+    If you receive similar output as below which means database migration has been successfully completed.
    
-   ![Image showing select output from target after migration](./images/target-select-after-migration.png)
+    ![Image showing select output from target after migration](./images/lab7-t3-s4-e.png)
 
 
 Congrats, you have completed ZDM Physical Online Migration Live Lab.
 
 ## Acknowledgements
-* **Author** - Amalraj Puthenchira, Cloud Data Management Modernise Specialist, EMEA Technology Cloud Engineering
-* **Last Updated By/Date** - Amalraj Puthenchira, April 2023
+* **Author** - Amalraj Puthenchira, Data Modernisation Black Belt, EMEA Technology Cloud Engineering
+* **Last Updated By/Date** - Amalraj Puthenchira, December 2026
 
 
 

@@ -23,7 +23,7 @@ In this lab
 
 2. Click the **Navigation Menu** in the upper left, navigate to **Networking** and then select **Virtual Cloud Networks**.
    
-   ![Image showing navigation to VCN](./images/navigate-to-vcn.png " ")
+    ![Image showing navigation to VCN](./images/navigate-to-vcn.png " ")
  
 3. Click on **Start VCN Wizard**.
 

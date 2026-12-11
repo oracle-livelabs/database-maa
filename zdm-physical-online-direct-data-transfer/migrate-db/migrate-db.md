@@ -137,11 +137,11 @@ Database migration evaluation allows you to check whether the pre-requisites for
 
       * -srcarg3 sudo\_location: location of sudo command
                  
-   -targetnode - Host name of the target database server.
+    -targetnode - Host name of the target database server.
 
-   -rsp        - Location of the ZDM response file.
+    -rsp        - Location of the ZDM response file.
 
-   -tgtauth    - Specify the plug-in-name to access target database server.
+    -tgtauth    - Specify the plug-in-name to access target database server.
 
     This lab is using **zdmauth** which requires below arguments.
 

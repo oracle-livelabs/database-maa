@@ -37,7 +37,7 @@ In this lab
 
     ![Image showing the name to be entered for compute](./images/lab4-t1-s3.png)
 
-  4. Image selection.
+4. Image selection.
 
       Under **Image and Shape** , select **Change image**.
 
@@ -197,6 +197,7 @@ In this lab
     Execute below commands.
 
      ```text
+    <copy>
      groupadd zdm
      useradd -g zdm zdmuser
      mkdir /home/zdmuser/zdmhome

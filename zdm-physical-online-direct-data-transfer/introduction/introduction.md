@@ -6,7 +6,7 @@ Estimated Time: 10 minutes
 
 This workshop consists of step-by-step instrcutions for physical online migration using RMAN to backup/restore the source/target database and Oracle Data Guard for Database Synchronization.
 
-Estimated Time: 3 hours 30 minutes
+Estimated Workshop Time: 3 hours 30 minutes
 
 
 ### About Zero Downtime Migration

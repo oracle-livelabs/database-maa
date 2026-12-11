@@ -68,6 +68,7 @@ In this lab
     Under **Boot volume** , select **Specify a custom boot volume size** and specify 150.
 
     ![Image showing custom boot volume size](./images/boot.png)
+
 10. Click on **Create** to start the provisioning of compute.
 
     In less than a few minutes ZDM compute instance will be provisioned.
@@ -183,29 +184,29 @@ In this lab
 
 10. Start ZDM service.
 
-    Navigate using below command.
+     Navigate using below command.
 
-    **cd /home/zdmuser/zdmhome/bin**
+     **cd /home/zdmuser/zdmhome/bin**
 
-    Execute below command to start ZDM.
+     Execute below command to start ZDM.
 
-    **./zdmservice start**
+     **./zdmservice start**
 
-    You will receive similar output as below once ZDM has been successfully started.
+     You will receive similar output as below once ZDM has been successfully started.
 
-    ![Image showing successful start of ZDM service](./images/zdm-service-start.png)
+     ![Image showing successful start of ZDM service](./images/zdm-service-start.png)
 
 11. Check ZDM service status.
 
-    Execute below command to see the ZDM servive status.
+     Execute below command to see the ZDM servive status.
 
-    **./zdmservice status**
+     **./zdmservice status**
 
-    Sample output is given below.
+     Sample output is given below.
 
-    ![Image showing ZDM service status](./images/zdm-service-status.png)
+     ![Image showing ZDM service status](./images/zdm-service-status.png)
 
-    You have successfuly installed ZDM software , please proceed to next task.
+     You have successfuly installed ZDM software , please proceed to next task.
 
 ## Task 3 : Configure SSH Connectivity from ZDM Host to Source and Target DB System
 
@@ -213,13 +214,13 @@ In this lab
 
 1. Allow incoming connection on port 22 for Source and Target database subnet.
 
-    You have deployed source database , target database and ZDM service host into the same Public subnet for the purpose of this lab.
+     You have deployed source database , target database and ZDM service host into the same Public subnet for the purpose of this lab.
 
-    You need to ensure that incoming connection on port 22 is not blocked on Subnet level.
+     You need to ensure that incoming connection on port 22 is not blocked on Subnet level.
 
-    No action needs to be taken for this lab since port 22 is already open by default for the Public subnet configured in this lab.
+     No action needs to be taken for this lab since port 22 is already open by default for the Public subnet configured in this lab.
 
-    However, you may need to take care of opening port 22 if your source and target deployment is different compared to the one specified in this lab.
+     However, you may need to take care of opening port 22 if your source and target deployment is different compared to the one specified in this lab.
 
 2. Enable Source and Target hostname resolution from ZDM service host.
 
@@ -271,29 +272,29 @@ In this lab
 
     If you have different private keys for source and target database systems then you have to copy both of them to ZDM service host.
 
-   Change the permission and ownership of private key as below.
+    Change the permission and ownership of private key as below.
 
-   chmod 600 **key\_file\_name**
+    chmod 600 **key\_file\_name**
    
-   chown zdmuser:zdm **key\_file\_name**
+    chown zdmuser:zdm **key\_file\_name**
 
 4. Verify SSH connectivity from ZDM servive host to Source and Target DB system.
 
-   i. Execute the below command to test the ssh connectivity from ZDM service host to source database system.
+    i. Execute the below command to test the ssh connectivity from ZDM service host to source database system.
 
-   **ssh -i key\_file\_name opc@zdm-source-db**
+    **ssh -i key\_file\_name opc@zdm-source-db**
 
-   You will be logged in to the Source DB system if the connectivity is successful as shown below.
+    You will be logged in to the Source DB system if the connectivity is successful as shown below.
 
-   ![Image showing successful ssh connectivity from zdm to source](./images/ssh-source-login.png)
+    ![Image showing successful ssh connectivity from zdm to source](./images/ssh-source-login.png)
 
-   ii. Execute the below command to test the ssh connectivity from ZDM service host to Target database system.
+    ii. Execute the below command to test the ssh connectivity from ZDM service host to Target database system.
 
-   **ssh -i key\_file\_name opc@zdm-target-db**
+    **ssh -i key\_file\_name opc@zdm-target-db**
 
-   You will be logged in to the Target DB system if the connectivity is successful as shown below.
+    You will be logged in to the Target DB system if the connectivity is successful as shown below.
 
-   ![Image showing successful ssh connectivity from zdm to target](./images/ssh-target-login.png)
+    ![Image showing successful ssh connectivity from zdm to target](./images/ssh-target-login.png)
 
 
 You may now **proceed to the next lab**.

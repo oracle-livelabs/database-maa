@@ -88,11 +88,11 @@ In this lab
 
     ![Image showing compute mage and shape](./images/image-shape.png)
 
- 8. Under **Networking** , please enter details as shown below.
+8. Under **Networking** , please enter details as shown below.
 
      ![Image showing Network selection](./images/network-details.png " ")
 
- 9. Under **Add SSH keys**.
+9. Under **Add SSH keys**.
 
      Browse and provide the public ssh key generated in Lab 1.
 
